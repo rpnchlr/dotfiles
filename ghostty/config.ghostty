@@ -1,0 +1,32 @@
+#Theme
+theme=noctalia
+
+# Font
+font-family = JetBrainsMono Nerd Font
+font-style = Italic
+font-size = 14
+
+# Cursor
+cursor-style = block
+cursor-style-blink = true
+
+# Mouse
+mouse-hide-while-typing = true
+
+# Shell Integration
+shell-integration = none
+
+# Scrollback
+scrollback-limit = 20000
+
+# Confirm close only when processes are running
+confirm-close-surface = false
+
+# Clipboard
+copy-on-select = false
+
+# Working directory follows active pane
+working-directory = home
+
+# Optional: smoother contrast for readability
+minimum-contrast = 1.15
