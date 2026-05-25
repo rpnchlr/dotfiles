@@ -43,7 +43,7 @@ lrg() {
 
 #sends a notification after n minute
 alert() {
-  sleep $(("$1" * 60)) && notify-send "Reminder" "Take a break"
+  sleep $(("$1" * 60)) && notify-send "Reminder" "$2"
 }
 
 if command -v zoxide >/dev/null 2>&1; then
