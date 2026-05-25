@@ -41,6 +41,11 @@ lrg() {
     find . | grep --color=auto "$1"
 }
 
+#sends a notification after n minute
+alert() {
+  sleep $(("$1" * 60)) && notify-send "Reminder" "Take a break"
+}
+
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
 fi
