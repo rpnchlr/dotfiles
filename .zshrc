@@ -8,10 +8,10 @@ HISTSIZE=100000
 SAVEHIST=100000
 HISTFILE="$HOME/.zsh_history"
 
-setopt HIST_IGNORE_DUPS
-setopt HIST_IGNORE_SPACE
-setopt SHARE_HISTORY
 setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_REDUCE_BLANKS
 
 alias ..='cd ..'
 alias ...='cd ../..'
