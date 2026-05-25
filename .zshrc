@@ -46,24 +46,6 @@ alert() {
   sleep $(("$1" * 60)) && notify-send "Reminder" "$2"
 }
 
-#pomo config
-declare -A pomo_options
-pomo_options[work]=45
-pomo_options[break]=10
-
-pomodoro () {
-  local val="$1"
-
-  if [[ -n "$val" && -n "${pomo_options[$val]}" ]]; then
-    echo "$val" 
-    timer "${pomo_options[$val]}m"
-    alert 0 "Session Completed."
-  fi
-}
-
-alias work="pomodoro work"
-alias br="pomodoro break"
-
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
 fi
