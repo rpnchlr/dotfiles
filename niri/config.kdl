@@ -643,11 +643,6 @@ binds {
         spawn-sh "grim -g \"$(slurp)\" - | wl-copy"
     }
 
-    // Region -> File
-    Mod+Alt+S {
-        spawn-sh "mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp)\" ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png"
-    }
-
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
     // so they may, for example, forward the key presses as-is to a remote machine.
