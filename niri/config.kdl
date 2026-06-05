@@ -623,9 +623,30 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
+    // screenshots binds
+    // Niri's built-in area screenshot UI
     Print { screenshot; }
+
+    // Focused monitor -> clipboard + file
     Ctrl+Print { screenshot-screen; }
+
+    // Focused window -> clipboard + file
     Alt+Print { screenshot-window; }
+
+    // Region -> Satty annotation
+    Mod+Shift+S {
+        spawn-sh "grim -g \"$(slurp)\" - | satty --filename -"
+    }
+
+    // Region -> Clipboard only
+    Mod+Ctrl+S {
+        spawn-sh "grim -g \"$(slurp)\" - | wl-copy"
+    }
+
+    // Region -> File
+    Mod+Alt+S {
+        spawn-sh "mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp)\" ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png"
+    }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -665,8 +686,9 @@ layer-rule {
 }
 
 spawn-at-startup "qs" "-c" "noctalia-shell"
-spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "--all"
 spawn-at-startup "swayidle" "-w" "before-sleep" "hyprlock"
+spawn-at-startup "gnome-keyring-daemon" "--foreground" "--components=secrets,ssh"
 
 include "./noctalia.kdl"
 

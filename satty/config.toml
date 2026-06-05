@@ -1,0 +1,9 @@
+[general]
+early-exit = true
+copy-command = "wl-copy"
+initial-tool = "arrow"
+fullscreen = false
+
+[font]
+family = "Chewy"
+style = "Regular"

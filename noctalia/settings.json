@@ -54,7 +54,7 @@
         "frameRadius": 12,
         "frameThickness": 8,
         "hideOnOverview": false,
-        "marginHorizontal": 6,
+        "marginHorizontal": 9,
         "marginVertical": 6,
         "middleClickAction": "none",
         "middleClickCommand": "",
@@ -113,7 +113,7 @@
                 },
                 {
                     "clockColor": "none",
-                    "customFont": "JetBrainsMono Nerd Font Mono",
+                    "customFont": "Chewy",
                     "formatHorizontal": "h:mm AP ddd",
                     "formatVertical": "HH mm - dd MM",
                     "id": "Clock",
@@ -478,7 +478,7 @@
     "network": {
         "bluetoothAutoConnect": true,
         "bluetoothDetailsViewMode": "grid",
-        "bluetoothHideUnnamedDevices": false,
+        "bluetoothHideUnnamedDevices": true,
         "bluetoothRssiPollIntervalMs": 60000,
         "bluetoothRssiPollingEnabled": false,
         "disableDiscoverability": false,
@@ -492,7 +492,7 @@
         "forced": false,
         "manualSunrise": "06:30",
         "manualSunset": "18:30",
-        "nightTemp": "4001"
+        "nightTemp": "3007"
     },
     "noctaliaPerformance": {
         "disableDesktopWidgets": true,
@@ -522,7 +522,7 @@
         },
         "sounds": {
             "criticalSoundFile": "",
-            "enabled": false,
+            "enabled": true,
             "excludedApps": "discord,firefox,chrome,chromium,edge",
             "lowSoundFile": "",
             "normalSoundFile": "",
@@ -664,20 +664,16 @@
             {
                 "enabled": true,
                 "id": "fuzzel"
-            },
-            {
-                "enabled": true,
-                "id": "code"
             }
         ],
         "enableUserTheming": false
     },
     "ui": {
         "boxBorderEnabled": true,
-        "fontDefault": "JetBrainsMono Nerd Font Mono",
+        "fontDefault": "Chewy",
         "fontDefaultScale": 1,
-        "fontFixed": "monospace",
-        "fontFixedScale": 1.1,
+        "fontFixed": "JetBrainsMono Nerd Font Mono",
+        "fontFixedScale": 1.1099999999999999,
         "panelBackgroundOpacity": 0.93,
         "panelsAttachedToBar": true,
         "scrollbarAlwaysVisible": true,
@@ -703,7 +699,7 @@
         "overviewEnabled": true,
         "overviewTint": 0.6,
         "panelPosition": "follow_bar",
-        "randomIntervalSec": 300,
+        "randomIntervalSec": 60,
         "setWallpaperOnAllMonitors": true,
         "showHiddenFiles": false,
         "skipStartupTransition": false,
@@ -721,7 +717,7 @@
         ],
         "useOriginalImages": false,
         "useSolidColor": false,
-        "useWallhaven": true,
+        "useWallhaven": false,
         "viewMode": "single",
         "wallhavenApiKey": "",
         "wallhavenCategories": "010",
