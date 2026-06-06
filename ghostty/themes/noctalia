@@ -1,22 +1,22 @@
-palette = 0= #53433f
+palette = 0= #52443c
 palette = 1= #ffb4ab
-palette = 2= #ffb59f
-palette = 3= #e7bdb2
-palette = 4= #d8c58d
-palette = 5= #ffb59f
-palette = 6= #e7bdb2
-palette = 7= #ede0dc
-palette = 8= #d8c2bc
+palette = 2= #ffb68a
+palette = 3= #e5bfa9
+palette = 4= #cbc992
+palette = 5= #ffb68a
+palette = 6= #e5bfa9
+palette = 7= #ece0da
+palette = 8= #d7c2b8
 palette = 9=  #ffb4ab
-palette = 10= #ffb59f
-palette = 11= #e7bdb2
-palette = 12= #d8c58d
-palette = 13= #ffb59f
-palette = 14= #e7bdb2
-palette = 15= #ede0dc
-background = #181210
-foreground = #ede0dc
-cursor-color = #ede0dc
-cursor-text = #181210
-selection-background = #d8c58d
-selection-foreground = #3a2f05
+palette = 10= #ffb68a
+palette = 11= #e5bfa9
+palette = 12= #cbc992
+palette = 13= #ffb68a
+palette = 14= #e5bfa9
+palette = 15= #ece0da
+background = #18120f
+foreground = #ece0da
+cursor-color = #ece0da
+cursor-text = #18120f
+selection-background = #cbc992
+selection-foreground = #323209
