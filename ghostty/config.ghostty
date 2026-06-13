@@ -6,6 +6,9 @@ font-family = JetBrainsMono Nerd Font
 font-style = Italic
 font-size = 14
 
+#window
+window-decoration = false
+
 # Cursor
 cursor-style = block
 cursor-style-blink = true
