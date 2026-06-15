@@ -362,9 +362,11 @@ window-rule {
 
 window-rule {
   match app-id="ghostty"
-  
+  match app-id="codium"
+  match app-id="brave"
+
   draw-border-with-background false
-  opacity 0.7
+  opacity 0.6
 
   background-effect {
     blur true
