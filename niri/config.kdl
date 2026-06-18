@@ -362,8 +362,6 @@ window-rule {
 
 window-rule {
   match app-id="ghostty"
-  match app-id="codium"
-  match app-id="brave"
 
   draw-border-with-background false
   opacity 0.7
@@ -715,6 +713,19 @@ layer-rule {
   background-effect {
     xray false
   }
+}
+
+// Make fuzzel blur
+layer-rule {
+    match namespace="^launcher$"
+
+    geometry-corner-radius 20
+
+    opacity 0.8
+    background-effect {
+      blur true
+      xray false
+    }
 }
 
 spawn-at-startup "qs" "-c" "noctalia-shell"
