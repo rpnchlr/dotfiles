@@ -17,3 +17,6 @@ prepend_rules = [
     { mime = "application/pdf", use = "pdf" },
     { mime = "video/*", use = [ "play", "reveal" ] },
 ]
+
+[mgr]
+show_hidden = true
