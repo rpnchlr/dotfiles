@@ -7,6 +7,7 @@
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
 input {
+    disable-power-key-handling
     keyboard {
         xkb {
             // You can set rules, model, layout, variant and options.
@@ -394,6 +395,12 @@ window-rule {
     }
 }
 
+window-rule {
+    match is-floating=true
+    min-width 100
+    min-height 100
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -412,10 +419,10 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "hyprlock"; }
-    Mod+S { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "controlCenter" "toggle"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "lockAndSuspend"; }
     Mod+E { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "emoji"; }
     Mod+N { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "notifications" "toggleHistory"; }
+    Mod+P { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
     // For example, this is a standard bind to toggle the screen reader (orca).
@@ -429,6 +436,7 @@ binds {
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    KP_Enter { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
 
     // Example media keys mapping using playerctl.
     // This will work with any MPRIS-enabled media player.
@@ -442,6 +450,9 @@ binds {
     // but you need to manually put each argument in separate "" quotes.
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    // poweroff button key
+    XF86PowerOff { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "lock";}
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
@@ -669,14 +680,9 @@ binds {
     Alt+Print { screenshot-window; }
 
     // Region -> Satty annotation
-    Mod+Shift+S {
+    Mod+Alt+S {
         spawn-sh "grim -g \"$(slurp)\" - | satty --filename -"
-    }
-
-    // Region -> Clipboard only
-    Mod+Ctrl+S {
-        spawn-sh "grim -g \"$(slurp)\" - | wl-copy"
-    }
+    } 
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -695,6 +701,25 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
+
+    // niri-sidebar binds
+    // Toggle the focused window into/out of the sidebar
+    Mod+S { spawn-sh "~/.local/bin/niri-sidebar toggle-window"; }
+
+    // Toggle sidebar visibility (hide/show)
+    Mod+Shift+S { spawn-sh "~/.local/bin/niri-sidebar toggle-visibility"; }
+
+    // Flip the order of the sidebar
+    Mod+Ctrl+S { spawn-sh "~/.local/bin/niri-sidebar flip"; }
+
+    // Toggle maximize mode for the focused sidebar window
+    Mod+Ctrl+M { spawn-sh "~/.local/bin/niri-sidebar maximize"; }
+
+    // Toggle auto-maximize mode for focused sidebar windows
+    Mod+Ctrl+Shift+M { spawn-sh "~/.local/bin/niri-sidebar toggle-maximize-focus-mode"; }
+
+    // Force reorder (useful if something gets misaligned manually)
+    Mod+Alt+R { spawn-sh "~/.local/bin/niri-sidebar reorder"; }
 }
 
 debug {
@@ -732,6 +757,7 @@ spawn-at-startup "qs" "-c" "noctalia-shell"
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "--all"
 spawn-at-startup "swayidle" "-w" "before-sleep" "hyprlock"
 spawn-at-startup "sh" "-c" "sleep 3 && qs -c noctalia-shell ipc call lockScreen lock"
+spawn-at-startup "~/.local/bin/niri-sidebar" "listen"
 
 include "./noctalia.kdl"
 
