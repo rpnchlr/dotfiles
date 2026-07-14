@@ -18,5 +18,5 @@ prepend_rules = [
     { mime = "video/*", use = [ "play", "reveal" ] },
 ]
 
-[mgr]
-show_hidden = true
+# [mgr]
+# show_hidden = true

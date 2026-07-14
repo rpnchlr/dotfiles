@@ -3,13 +3,13 @@
 
 [colors]
 background=131316CC
-text=e4e2e6ff
-prompt=c1c5ddff
-placeholder=e2bbdbff
-input=b5c4ffff
-match=e2bbdbff
-selection=b5c4ff80
-selection-text=e4e2e6ff
-selection-match=032978ff
-counter=c1c5ddff
-border=b5c4ffff
+text=e5e1e6ff
+prompt=c5c4ddff
+placeholder=e7b9d5ff
+input=bec2ffff
+match=e7b9d5ff
+selection=bec2ff80
+selection-text=e5e1e6ff
+selection-match=1e2578ff
+counter=c5c4ddff
+border=bec2ffff
