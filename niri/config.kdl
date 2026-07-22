@@ -30,7 +30,6 @@ input {
     // Omitting settings disables them, or leaves them at their default values.
     // All commented-out settings here are examples, not defaults.
     touchpad {
-        // off
         tap
         // dwt
         // dwtp
@@ -302,6 +301,12 @@ animations {
     // slowdown 3.0
 }
 
+blur {
+    passes 2
+    offset 3.0
+    noise 0.01
+}
+
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
@@ -361,11 +366,12 @@ window-rule {
     clip-to-geometry true
 }
 
+//blur ghostty
 window-rule {
   match app-id="ghostty"
 
   draw-border-with-background false
-  opacity 0.7
+  opacity 0.6
 
   background-effect {
     blur true
@@ -419,7 +425,7 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "lockAndSuspend"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia Lock" { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "lockAndSuspend"; }
     Mod+E { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "emoji"; }
     Mod+N { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "notifications" "toggleHistory"; }
     Mod+P { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
@@ -453,6 +459,9 @@ binds {
 
     // poweroff button key
     XF86PowerOff { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "lock";}
+
+    // touchpad toggle
+    XF86TouchpadToggle { spawn "~/.config/niri/scripts/toggle-touchpad"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
@@ -680,7 +689,7 @@ binds {
     Alt+Print { screenshot-window; }
 
     // Region -> Satty annotation
-    Mod+Alt+S {
+    Mod+Ctrl+Shift+S {
         spawn-sh "grim -g \"$(slurp)\" - | satty --filename -"
     } 
 
@@ -746,7 +755,7 @@ layer-rule {
 
     geometry-corner-radius 20
 
-    opacity 0.8
+    opacity 0.6
     background-effect {
       blur true
       xray false
@@ -755,7 +764,7 @@ layer-rule {
 
 spawn-at-startup "qs" "-c" "noctalia-shell"
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "--all"
-spawn-at-startup "swayidle" "-w" "before-sleep" "hyprlock"
+spawn-at-startup "swayidle" "-w" "before-sleep" "qs -c noctalia-shell ipc call sessionMenu lockAndSuspend"
 spawn-at-startup "sh" "-c" "sleep 3 && qs -c noctalia-shell ipc call lockScreen lock"
 spawn-at-startup "~/.local/bin/niri-sidebar" "listen"
 

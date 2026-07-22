@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+CONFIG="$HOME/.config/niri/config.kdl"
+
+# Ensure touchpad block exists
+grep -q "touchpad" "$CONFIG" || {
+    notify-send "Touchpad" "No touchpad block found in config."
+    exit 1
+}
+
+if awk '
+/touchpad[[:space:]]*\{/ {inblock=1}
+inblock && /^[[:space:]]*off[[:space:]]*$/ {found=1}
+inblock && /\}/ {if(found) exit 0; else exit 1}
+END {exit !found}
+' "$CONFIG"; then
+    # Currently OFF -> remove "off"
+    sed -i '/touchpad[[:space:]]*{/,/}/{/^[[:space:]]*off[[:space:]]*$/d}' "$CONFIG"
+    niri msg action load-config-file
+    notify-send "Touchpad" "Enabled"
+else
+    # Currently ON -> insert "off"
+    awk '
+    /touchpad[[:space:]]*\{/ && !done {
+        print
+        print "        off"
+        done=1
+        next
+    }
+    {print}
+    ' "$CONFIG" > "$CONFIG.tmp"
+
+    mv "$CONFIG.tmp" "$CONFIG"
+    niri msg action load-config-file
+    notify-send "Touchpad" "Disabled"
+fi
