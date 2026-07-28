@@ -192,7 +192,7 @@ wallpaper_scheme = "m3-fruit-salad"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "ghostty", "niri" ]
-    community_ids = [ "neovim", "obsidian", "fuzzel", "zathura", "lazygit", "yazi" ]
+    community_ids = [ "discord", "neovim", "obsidian", "fuzzel", "obs", "zathura", "lazygit", "yazi" ]
 
 [wallpaper]
 directory = "/home/rudraksh/Pictures/Wallpapers"
@@ -203,13 +203,13 @@ transition_on_startup = true
     interval_seconds = 60
 
     [wallpaper.default]
-    path = "/home/rudraksh/Pictures/Wallpapers/wallhaven/wallhaven_y8kpox.jpg"
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/dominik-mayer-15.jpg"
 
     [wallpaper.last]
-    path = "/home/rudraksh/Pictures/Wallpapers/wallhaven/wallhaven_y8kpox.jpg"
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/dominik-mayer-15.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/rudraksh/Pictures/Wallpapers/wallhaven/wallhaven_y8kpox.jpg"
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/dominik-mayer-15.jpg"
 
     [wallpaper.monitors.winit]
     path = "/home/rudraksh/Pictures/Wallpapers/walls/abandoned-trainstation.jpg"
