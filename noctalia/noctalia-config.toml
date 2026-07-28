@@ -1,0 +1,243 @@
+[accessibility]
+ui_scale = 1.1500000096857548
+
+[audio]
+enable_overdrive = true
+enable_sounds = true
+
+[backdrop]
+enabled = true
+
+[bar.default]
+capsule = true
+center = [ "workspaces" ]
+color = "primary"
+end = [ "bar", "group:g6", "group:g5", "group:g4", "battery", "control-center", "privacy" ]
+font_family = "Chewy"
+icon_color = "secondary"
+margin_edge = 10
+margin_ends = 14
+padding = 6
+panel_overlap = 0
+start = [ "launcher", "group:g3", "media" ]
+thickness = 40
+widget_spacing = 10
+
+    [[bar.default.capsule_group]]
+    enabled = true
+    fill = "surface_variant"
+    id = "g1"
+    members = [ "tray", "media" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    enabled = true
+    fill = "surface_variant"
+    id = "g2"
+    members = [ "battery", "session" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    enabled = true
+    fill = "surface_variant"
+    id = "g3"
+    members = [ "clock", "date" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    enabled = true
+    fill = "surface_variant"
+    id = "g4"
+    members = [ "volume", "brightness" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    enabled = true
+    fill = "surface_variant"
+    id = "g5"
+    members = [ "network", "bluetooth" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    enabled = true
+    fill = "surface_variant"
+    id = "g6"
+    members = [ "tray", "todo", "clipboard", "wallhaven", "wallpaper", "notifications" ]
+    opacity = 1.0
+    padding = 6.0
+
+[battery]
+warning_threshold = 20
+
+[config]
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[location]
+auto_locate = true
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lockscreen-widget-0000000000000001" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 80.0
+    box_width = 384.0
+    cx = 960.0
+    cy = 1072.0
+    output = "eDP-1"
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 32.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 32.0
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_password_hint = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@winit"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 464.0
+    cy = 967.0
+    output = "winit"
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_password_hint = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 128.0
+    box_width = 240.0
+    cx = 960.0
+    cy = 216.0
+    output = "eDP-1"
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        center_text = true
+        clock_style = "digital"
+        format = "{:%-I:%M %p}"
+
+[nightlight]
+enabled = true
+
+[plugin_settings."noctalia/wallhaven"]
+download_dir = "/home/rudraksh/Pictures/Wallpapers/wallhaven"
+
+[plugins]
+enabled = [ "noctalia/wallhaven", "noctalia/timer" ]
+
+[shell]
+avatar_path = "/home/rudraksh/Downloads/naruto.jpg"
+font_family = "Chewy"
+password_style = "random"
+polkit_agent = true
+screen_time_enabled = true
+
+    [shell.panel]
+    transparency_mode = "glass"
+
+    [shell.screen_corners]
+    enabled = true
+
+    [shell.screenshot]
+    directory = "/home/rudraksh/Pictures/Screenshots"
+
+[templates]
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-fruit-salad"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "ghostty", "niri" ]
+    community_ids = [ "neovim", "obsidian", "fuzzel", "zathura", "lazygit", "yazi" ]
+
+[wallpaper]
+directory = "/home/rudraksh/Pictures/Wallpapers"
+transition_on_startup = true
+
+    [wallpaper.automation]
+    enabled = true
+    interval_seconds = 60
+
+    [wallpaper.default]
+    path = "/home/rudraksh/Pictures/Wallpapers/wallhaven/wallhaven_y8kpox.jpg"
+
+    [wallpaper.last]
+    path = "/home/rudraksh/Pictures/Wallpapers/wallhaven/wallhaven_y8kpox.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/rudraksh/Pictures/Wallpapers/wallhaven/wallhaven_y8kpox.jpg"
+
+    [wallpaper.monitors.winit]
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/abandoned-trainstation.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/ghibli_arch.png"
+    theme_mode = "auto"
+
+[widget.bar]
+type = "noctalia/timer:bar"
+
+[widget.clock]
+format = "{:%-I:%M %p}"
+
+[widget.date]
+timezone = "Asia/Calcutta"
+
+[widget.launcher]
+glyph = "rocket"
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
