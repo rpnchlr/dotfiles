@@ -29,23 +29,6 @@ hg() {
     history | grep --color=auto "$1"
 }
 
-pg() {
-    ps aux | grep --color=auto "$1"
-}
-
-lg() {
-    ls -a | grep --color=auto "$1"
-}
-
-lrg() {
-    find . | grep --color=auto "$1"
-}
-
-#sends a notification after n minute
-alert() {
-  sleep $(("$1" * 60)) && notify-send "Reminder" "$2" && exit
-}
-
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
 fi
@@ -54,3 +37,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 export EDITOR=nvim
+export DISPLAY=:1
+export ELECTRON_OZONE_PLATFORM_HINT=wayland
+

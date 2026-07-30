@@ -12,7 +12,7 @@ enabled = true
 capsule = true
 center = [ "workspaces" ]
 color = "primary"
-end = [ "bar", "group:g6", "group:g5", "group:g4", "battery", "control-center", "privacy" ]
+end = [ "widget", "bar", "group:g6", "group:g5", "group:g4", "battery", "control-center", "privacy" ]
 font_family = "Chewy"
 icon_color = "secondary"
 margin_edge = 10
@@ -101,10 +101,10 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lo
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 80.0
-    box_width = 384.0
+    box_height = 229.0
+    box_width = 810.0
     cx = 960.0
-    cy = 1072.0
+    cy = 997.5
     output = "eDP-1"
     rotation = 0.0
     type = "login_box"
@@ -116,14 +116,17 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lo
         center_password_text = true
         input_opacity = 1.0
         input_radius = 32.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
-        show_login_button = false
-        show_password_hint = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 229.0
+    box_width = 720.0
     cx = 464.0
     cy = 967.0
     output = "winit"
@@ -137,16 +140,19 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lo
         center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
-        show_password_hint = true
+        show_media = true
+        show_session_buttons = true
+        show_weather = true
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-    box_height = 128.0
-    box_width = 240.0
+    box_height = 144.0
+    box_width = 352.0
     cx = 960.0
-    cy = 216.0
+    cy = 224.0
     output = "eDP-1"
     rotation = 0.0
     type = "clock"
@@ -154,7 +160,7 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lo
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
         center_text = true
         clock_style = "digital"
-        format = "{:%-I:%M %p}"
+        format = "{:%I:%M %p}"
 
 [nightlight]
 enabled = true
@@ -163,7 +169,7 @@ enabled = true
 download_dir = "/home/rudraksh/Pictures/Wallpapers/wallhaven"
 
 [plugins]
-enabled = [ "noctalia/wallhaven", "noctalia/timer" ]
+enabled = [ "noctalia/wallhaven", "noctalia/timer", "yuuto/arch-updater" ]
 
 [shell]
 avatar_path = "/home/rudraksh/Downloads/naruto.jpg"
@@ -171,6 +177,7 @@ font_family = "Chewy"
 password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
+time_format = "{:%I:%M %p}"
 
     [shell.panel]
     transparency_mode = "glass"
@@ -192,7 +199,7 @@ wallpaper_scheme = "m3-fruit-salad"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "ghostty", "niri" ]
-    community_ids = [ "discord", "neovim", "obsidian", "fuzzel", "obs", "zathura", "lazygit", "yazi" ]
+    community_ids = [ "discord", "obsidian", "fuzzel", "obs", "zathura", "lazygit", "yazi" ]
 
 [wallpaper]
 directory = "/home/rudraksh/Pictures/Wallpapers"
@@ -203,13 +210,13 @@ transition_on_startup = true
     interval_seconds = 60
 
     [wallpaper.default]
-    path = "/home/rudraksh/Pictures/Wallpapers/walls/dominik-mayer-15.jpg"
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/my-neighbor-totoro-sunflowers.png"
 
     [wallpaper.last]
-    path = "/home/rudraksh/Pictures/Wallpapers/walls/dominik-mayer-15.jpg"
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/my-neighbor-totoro-sunflowers.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/rudraksh/Pictures/Wallpapers/walls/dominik-mayer-15.jpg"
+    path = "/home/rudraksh/Pictures/Wallpapers/walls/my-neighbor-totoro-sunflowers.png"
 
     [wallpaper.monitors.winit]
     path = "/home/rudraksh/Pictures/Wallpapers/walls/abandoned-trainstation.jpg"
@@ -222,7 +229,7 @@ transition_on_startup = true
 type = "noctalia/timer:bar"
 
 [widget.clock]
-format = "{:%-I:%M %p}"
+format = "{:%I:%M %p}"
 
 [widget.date]
 timezone = "Asia/Calcutta"
@@ -239,5 +246,12 @@ show_label = false
 [widget.privacy]
 hide_inactive = true
 
+[widget.todo]
+type = "nightwatch75/todo:todo"
+
 [widget.wallhaven]
 type = "noctalia/wallhaven:wallhaven"
+
+[widget.widget]
+hide_on_empty = true
+type = "yuuto/arch-updater:widget"
