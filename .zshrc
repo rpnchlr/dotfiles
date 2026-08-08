@@ -23,10 +23,9 @@ alias gaa='git add --all'
 alias gc='git commit -m'
 alias gp='git push origin HEAD'
 alias gl='git log --oneline --graph --decorate'
-alias gcl='git clone'
-alias gi='git init'
-alias grao='git remote add origin'
-alias grv='git remote -v'
+
+# alias for running typescript servers
+alias tss='npx tsx watch index.ts'
 
 #functions
 hg() {
