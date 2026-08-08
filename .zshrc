@@ -23,6 +23,10 @@ alias gaa='git add --all'
 alias gc='git commit -m'
 alias gp='git push origin HEAD'
 alias gl='git log --oneline --graph --decorate'
+alias gcl='git clone'
+alias gi='git init'
+alias grao='git remote add origin'
+alias grv='git remote -v'
 
 #functions
 hg() {
@@ -36,7 +40,7 @@ fi
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
 export EDITOR=nvim
 export DISPLAY=:1
 export ELECTRON_OZONE_PLATFORM_HINT=wayland
-
