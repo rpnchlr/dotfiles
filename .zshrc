@@ -32,6 +32,10 @@ hg() {
     history | grep --color=auto "$1"
 }
 
+port() {
+  sudo ss -lntp | grep "$1"
+}
+
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
 fi
@@ -43,3 +47,10 @@ export NVM_DIR="$HOME/.nvm"
 export EDITOR=nvim
 export DISPLAY=:1
 export ELECTRON_OZONE_PLATFORM_HINT=wayland
+
+# bun completions
+[ -s "/home/rudraksh/.bun/_bun" ] && source "/home/rudraksh/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
