@@ -2,9 +2,11 @@
 theme=noctalia
 
 # Font
-font-family = JetBrainsMono Nerd Font
+font-family = chewy
+# font-family = JetBrainsMono Nerd Font
 font-style = Italic
-font-size = 14
+font-size = 20
+adjust-cell-width = -35%
 
 #window
 window-decoration = false
