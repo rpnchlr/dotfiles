@@ -431,9 +431,11 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia Lock" { spawn-sh "noctalia msg session lock-and-suspend"; }
-    Mod+E { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "emoji"; }
-    Mod+N { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "notifications" "toggleHistory"; }
-    Mod+P { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+    // Mod+Space is also used somewhere else but is commented so using Mod+Space here..
+    Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
+    // Mod+E { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "emoji"; }
+    // Mod+N { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "notifications" "toggleHistory"; }
+    // Mod+P { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
     // Mod+C { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "clipboard"; }
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -802,4 +804,3 @@ spawn-at-startup "sh" "-c" "sleep 1 && noctalia msg session lock"
 spawn-at-startup "~/.local/bin/niri-sidebar" "listen"
 
 include "./noctalia.kdl"
-
