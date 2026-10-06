@@ -368,15 +368,31 @@ window-rule {
 }
 
 //blur ghostty
+// window-rule {
+//   match app-id="ghostty"
+//
+//   draw-border-with-background false
+//   opacity 0.6
+//
+//   background-effect {
+//     blur true
+//   }
+// }
+
+// spotify and vekstop blur configuration
 window-rule {
-  match app-id="ghostty"
+    match app-id="Spotify"
+    match app-id="Obsidian"
+    match app-id="vesktop"
+    match app-id="ghostty"
 
-  draw-border-with-background false
-  opacity 0.6
+    draw-border-with-background false
+    opacity 0.82
 
-  background-effect {
-    blur true
-  }
+    background-effect {
+        blur true
+        xray false
+    }
 }
 
 // Indicate screencasted windows with red colors.
