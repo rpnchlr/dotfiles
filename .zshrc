@@ -54,3 +54,23 @@ export ELECTRON_OZONE_PLATFORM_HINT=wayland
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/home/rudraksh/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# go 
+export PATH="$(go env GOPATH)/bin:$PATH"
+
+export PATH=$PATH:/home/rudraksh/.spicetify
+export PATH=$PATH:~/.spicetify
+
+# >>> termium >>>
+case ":$PATH:" in *:'/home/rudraksh/.local/bin':*) ;; *) export PATH='/home/rudraksh/.local/bin':"$PATH" ;; esac
+# <<< termium <<<
+
+. "$HOME/.cargo/env"
