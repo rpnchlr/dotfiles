@@ -381,13 +381,13 @@ window-rule {
 
 // spotify and vekstop blur configuration
 window-rule {
-    match app-id="Spotify"
-    match app-id="Obsidian"
-    match app-id="vesktop"
+    // match app-id="Spotify"
+    // match app-id="Obsidian"
+    // match app-id="vesktop"
     match app-id="ghostty"
 
     draw-border-with-background false
-    opacity 0.82
+    opacity 0.72
 
     background-effect {
         blur true
@@ -467,6 +467,7 @@ binds {
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
     KP_Enter { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86WebCam allow-when-locked=true { spawn-sh "sh -c 'if [ -e /sys/devices/platform/*/led*/camera ]; then echo 0 > /sys/devices/platform/*/led*/camera; else v4l2-ctl --set-power=0; fi'" ; }
 
     // Example media keys mapping using playerctl.
     // This will work with any MPRIS-enabled media player.
@@ -783,7 +784,7 @@ layer-rule {
   match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
   background-effect {
     xray false
-    // blur false
+    blur false
   }
 }
 
