@@ -367,7 +367,7 @@ window-rule {
     clip-to-geometry true
 }
 
-//blur ghostty
+//blur terminal
 // window-rule {
 //   match app-id="ghostty"
 //
@@ -385,6 +385,7 @@ window-rule {
     // match app-id="Obsidian"
     // match app-id="vesktop"
     match app-id="ghostty"
+    match app-id="foot"
 
     draw-border-with-background false
     opacity 0.72
@@ -444,7 +445,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia Lock" { spawn-sh "noctalia msg session lock-and-suspend"; }
     // Mod+Space is also used somewhere else but is commented so using Mod+Space here..

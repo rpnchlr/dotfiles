@@ -27,6 +27,11 @@ alias gl='git log --oneline --graph --decorate'
 # alias for running typescript servers
 alias tss='npx tsx watch index.ts'
 
+#alias for openclaw
+alias openclaw-start='systemctl --user start openclaw-gateway.service'
+alias openclaw-stop='systemctl --user stop openclaw-gateway.service'
+alias openclaw-status='systemctl --user status openclaw-gateway.service'
+
 #functions
 hg() {
     history | grep --color=auto "$1"
@@ -47,6 +52,13 @@ export NVM_DIR="$HOME/.nvm"
 export EDITOR=nvim
 export DISPLAY=:1
 export ELECTRON_OZONE_PLATFORM_HINT=wayland
+
+# Android Development
+export ANDROID_HOME="$HOME/Android/Sdk"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"
+export PATH="$PATH:$ANDROID_HOME/emulator"
 
 # bun completions
 [ -s "/home/rudraksh/.bun/_bun" ] && source "/home/rudraksh/.bun/_bun"
@@ -74,3 +86,13 @@ case ":$PATH:" in *:'/home/rudraksh/.local/bin':*) ;; *) export PATH='/home/rudr
 # <<< termium <<<
 
 . "$HOME/.cargo/env"
+
+# opencode
+export PATH=/home/rudraksh/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/rudraksh/.local/bin:$PATH"
+
+# flutter path
+export PATH="$HOME/fvm/default/bin:$PATH"
